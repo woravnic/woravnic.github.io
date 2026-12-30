@@ -1,0 +1,3 @@
+# Climbtracker exports hold private data (bodyweight, calories, notes).
+*.csv
+__pycache__/

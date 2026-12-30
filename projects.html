@@ -4,6 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Projects | Nick Woravka</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=Inter&family=Space+Grotesk:wght@700&display=swap">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -17,21 +20,66 @@
   </header>
 
   <main>
-    <h1>Projects</h1>
+    <section class="page-intro">
+      <h1>Projects</h1>
+      <p class="lead">A place for my engineering projects, experiments, and notes.</p>
+    </section>
 
-    <ul class="projects">
-      <!-- Copy one <li> block per project. -->
-      <li>
-        <h2>[Project name]</h2>
-        <p class="meta">[Date, tools used]</p>
-        <p>[Short description]</p>
-      </li>
-      <li>
-        <h2>[Project name]</h2>
-        <p class="meta">[Date, tools used]</p>
-        <p>[Short description]</p>
-      </li>
-    </ul>
+    <section class="project-index">
+      <h2>Project list</h2>
+      <ul class="projects">
+        <!-- Copy one <li> block per project. -->
+        <li>
+          <div>
+            <h3>TinyML accelerator with ARM integration</h3>
+            <p>A 4-lane multiply-accumulate accelerator in Verilog, connected to an ARM core through a Wishbone bus controller I designed. I verified the full system with ARM assembly programs, then took it through synthesis and place-and-route.</p>
+          </div>
+          <span class="category">Digital IC</span>
+        </li>
+        <li>
+          <div>
+            <h3>16-bit adder and ALU</h3>
+            <p>A multi-function adder and an ALU, both optimized for speed. I used static timing analysis to find and shorten the critical paths, cutting delay by about 50% in the adder and 40% in the ALU.</p>
+          </div>
+          <span class="category">Digital IC</span>
+        </li>
+        <li>
+          <div>
+            <h3>4-bit SRAM cell</h3>
+            <p>A transistor-level schematic and layout in Cadence Virtuoso, optimized for area. I verified its behavior with NC-Verilog and characterized its performance in HSPICE.</p>
+          </div>
+          <span class="category">Circuit design</span>
+        </li>
+        <li>
+          <div>
+            <h3>MIPS CPU on an FPGA</h3>
+            <p>A Verilog MIPS processor that I extended with additional instructions and ran on an FPGA. I wrote assembly programs to test the processor and its I/O on hardware.</p>
+          </div>
+          <span class="category">FPGA</span>
+        </li>
+        <li>
+          <div>
+            <h3>Game on a microcontroller</h3>
+            <p>A game I designed and programmed from scratch in C++ on a TI MSPM0G3507. I used device registers and interrupts to connect the software to the ADCs, DACs, speaker, and other I/O.</p>
+          </div>
+          <span class="category">Embedded</span>
+        </li>
+        <li>
+          <div>
+            <h3>FPGA stopwatch</h3>
+            <p>A stopwatch with several modes, written in Verilog. I designed the state machines and digital logic, and calculated the clock speeds needed for timing.</p>
+          </div>
+          <span class="category">FPGA</span>
+        </li>
+        <li>
+          <div>
+            <h3>Buck converter</h3>
+            <p>A working buck converter that I designed in KiCad, fabricated, and soldered. I tested it with an oscilloscope and power supplies.</p>
+          </div>
+          <span class="category">Power electronics</span>
+        </li>
+      </ul>
+    </section>
   </main>
 </body>
 </html>

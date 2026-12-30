@@ -4,6 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Climbtracker | Nick Woravka</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=Inter&family=Space+Grotesk:wght@700&display=swap">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -17,9 +20,25 @@
   </header>
 
   <main>
-    <h1>Climbtracker</h1>
-    <p>[Description of Climbtracker]</p>
-    <p><a class="button" href="https://woravnic.github.io/climbtracker_web/">Open Climbtracker</a></p>
+    <section class="app-intro">
+      <img class="app-icon" src="images/climbtracker-icon.png" width="112" height="112" alt="">
+      <div class="hero-copy">
+        <h1>Climbtracker</h1>
+        <p class="lead">Climbtracker is my app for keeping a climbing log. I use it to record sessions, track the routes and grades I climb, and look back on my progress over time.</p>
+        <a class="app-link" href="https://woravnic.github.io/climbtracker_web/">Open Climbtracker ↗</a>
+      </div>
+    </section>
+
+    <section class="climbing-data">
+      <h2>My climbing data</h2>
+      <p class="source" id="climbing-source">These graphs will use data from my personal Climbtracker log.</p>
+      <div id="climbing-stats">
+        <p class="empty">Waiting for personal data</p>
+      </div>
+    </section>
   </main>
+  <!-- Created by update_stats.py -->
+  <script src="climbing-stats.js"></script>
+  <script src="climbing-charts.js"></script>
 </body>
 </html>

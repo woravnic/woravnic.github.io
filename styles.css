@@ -57,7 +57,7 @@ nav a[aria-current], .app-link {
 }
 
 /* Home */
-.hero { display: flex; align-items: center; gap: 48px; padding-block: 50px 35px; }
+.hero { display: flex; align-items: flex-start; gap: 48px; padding-block: 50px 35px; }
 .hero-copy { flex: 1; min-width: 0; }
 .portrait { flex: none; border: 1px solid var(--line); border-radius: 8px; object-fit: cover; }
 .interests { padding-block: 28px 38px; }
@@ -88,6 +88,7 @@ nav a[aria-current], .app-link {
 .app-icon { flex: none; border: 1px solid var(--line); border-radius: 36px; object-fit: cover; }
 .app-link { display: inline-block; margin: 13px 16px 0 0; font: 500 15px/24px var(--mono); }
 .app-link:hover { color: var(--ink); }
+.projects .app-link { margin-top: 6px; font-size: 13px; line-height: 20px; }
 .climbing-data { padding-block: 28px 48px; }
 .source { margin-top: 5px; font-size: 14px; line-height: 22px; }
 #climbing-stats { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 20px; }

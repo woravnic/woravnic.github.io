@@ -62,6 +62,8 @@ nav a[aria-current], .app-link {
 .portrait { flex: none; border: 1px solid var(--line); border-radius: 8px; object-fit: cover; }
 .interests { padding-block: 28px 38px; }
 .interests h2 { margin-bottom: 8px; font-size: 27px; line-height: 34px; letter-spacing: -0.7px; }
+.photos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 24px; }
+.photos img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; }
 
 /* Projects */
 .page-intro { padding-block: 50px 34px; }
@@ -132,5 +134,6 @@ nav a[aria-current], .app-link {
 @media (max-width: 640px) {
   h1 { font-size: 42px; line-height: 50px; letter-spacing: -2px; }
   .hero, .app-intro { flex-direction: column; align-items: flex-start; gap: 28px; }
+  .photos { grid-template-columns: minmax(0, 1fr); }
   .projects li { flex-direction: column; align-items: flex-start; }
 }

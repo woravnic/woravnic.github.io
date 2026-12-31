@@ -11,8 +11,8 @@
   --display: "Space Grotesk", system-ui, sans-serif;
   --body: Inter, system-ui, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, monospace;
-  /* Centers a 736px column while section borders stay full width. */
-  --gutter: max(20px, calc((100% - 736px) / 2));
+  /* Centers a 960px column while section borders stay full width. */
+  --gutter: max(20px, calc((100% - 960px) / 2));
 }
 
 * { box-sizing: border-box; }
@@ -62,13 +62,14 @@ nav a[aria-current], .app-link {
 .portrait { flex: none; border: 1px solid var(--line); border-radius: 8px; object-fit: cover; }
 .interests { padding-block: 28px 38px; }
 .interests h2 { margin-bottom: 8px; font-size: 27px; line-height: 34px; letter-spacing: -0.7px; }
-.photos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 24px; }
-.photos img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; }
+/* Widths follow each photo's --ratio, so the row fills the column at one shared height. */
+.photos { display: flex; align-items: flex-start; gap: 16px; margin-top: 24px; }
+.photos img { flex: calc(var(--ratio)) 1 0; min-width: 0; height: auto; aspect-ratio: var(--ratio); outline: 1px solid var(--line); outline-offset: -1px; border-radius: 8px; }
 
 /* Projects */
 .page-intro { padding-block: 50px 34px; }
-.project-index { padding-block: 21px 27px; }
-.project-index h2 { margin-bottom: 16px; }
+.project-index { padding-block: 12px 27px; }
+.projects li:first-child { border-top: 0; }
 .projects { list-style: none; }
 .projects li {
   display: flex;
@@ -83,9 +84,9 @@ nav a[aria-current], .app-link {
 .category { flex: none; font: 500 12px/18px var(--mono); }
 
 /* Climbtracker */
-.app-intro { display: flex; align-items: center; gap: 36px; padding-block: 50px 31px; }
-.app-icon { flex: none; border: 1px solid var(--line); border-radius: 23px; object-fit: cover; }
-.app-link { display: inline-block; margin-top: 13px; font: 500 15px/24px var(--mono); }
+.app-intro { display: flex; align-items: flex-start; gap: 36px; padding-block: 50px 31px; }
+.app-icon { flex: none; border: 1px solid var(--line); border-radius: 36px; object-fit: cover; }
+.app-link { display: inline-block; margin: 13px 16px 0 0; font: 500 15px/24px var(--mono); }
 .app-link:hover { color: var(--ink); }
 .climbing-data { padding-block: 28px 48px; }
 .source { margin-top: 5px; font-size: 14px; line-height: 22px; }
@@ -134,6 +135,5 @@ nav a[aria-current], .app-link {
 @media (max-width: 640px) {
   h1 { font-size: 42px; line-height: 50px; letter-spacing: -2px; }
   .hero, .app-intro { flex-direction: column; align-items: flex-start; gap: 28px; }
-  .photos { grid-template-columns: minmax(0, 1fr); }
   .projects li { flex-direction: column; align-items: flex-start; }
 }

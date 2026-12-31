@@ -64,21 +64,18 @@ def summarize(sends, kind, today):
     counts = Counter(grade for grade, _ in climbs)
     grades = sorted(counts, key=grade_key)
 
-    # Sport grades are grouped by number (5.10a-d as 5.10) in the monthly chart.
-    band = (lambda g: prefix + g) if kind == "Boulder" else (lambda g: prefix + str(grade_key(g)[0]))
     month_of = lambda d: d.year * 12 + d.month - 1
     last = month_of(today)
     first = max(min(month_of(d) for _, d in climbs), last - MONTHS_SHOWN + 1)
     months = []
     for m in range(first, last + 1):
-        in_month = Counter(band(g) for g, d in climbs if month_of(d) == m)
+        in_month = Counter(prefix + g for g, d in climbs if month_of(d) == m)
         months.append({"month": f"{m // 12}-{m % 12 + 1:02}", "counts": in_month})
 
     return {
         "total": len(climbs),
         "hardest": prefix + grades[-1],
         "grades": [[prefix + g, counts[g]] for g in grades],
-        "bands": list(dict.fromkeys(band(g) for g in grades)),
         "months": months,
     }
 

@@ -21,17 +21,20 @@
 
   <main>
     <section class="app-intro">
-      <img class="app-icon" src="images/climbtracker-icon.png" width="112" height="112" alt="">
+      <img class="app-icon" src="images/climbtracker-icon.png" width="176" height="176" alt="">
       <div class="hero-copy">
         <h1>Climbtracker</h1>
-        <p class="lead">Climbtracker is my app for keeping a climbing log. I use it to record sessions, track the routes and grades I climb, and look back on my progress over time.</p>
-        <a class="app-link" href="https://woravnic.github.io/climbtracker_web/">Open Climbtracker ↗</a>
+        <a class="app-link" href="https://woravnic.github.io/climbtracker_web/" target="_blank" rel="noopener">Open Climbtracker ↗</a>
+        <a class="app-link" href="https://github.com/woravnic/climbtracker_web" target="_blank" rel="noopener">GitHub repo ↗</a>
+        <p class="lead">I wanted to start tracking my climbing data but I was sick of Kaya Pro ads, so I decided to give vibecoding a try. This started as an Android app, but then I got an iPhone so the best option became turning it into a webapp. The best way to use it is to add the website to your home screen through Safari. All of the data is stored locally in your browser, with options to export and backup as .csv, as well as options to back up and restore with Google Drive. Eventually I may get a Mac and actually make this a full iOS app, but we’ll see about that.</p>
+        <p class="lead">The app’s primary functionality is to track climbs and their details. On the “Log” page, climbs are grouped chronologically by session, and clicking the big plus sign symbol in the bottom right brings up the log climb menu where you enter grade, attempts, gym, and then tags for incline, hold types, and key moves. There is also the option to add a description of the climb or save it as a project. On the “Projects” page, climbs saved as projects are grouped by gym and can have attempts easily added or be marked as sent. The info on the “Log” page updates accordingly with changes made on the projects page. The “Stats” page has several different charts/graphs and options to filter by grade, gym, tag, etc. The “Train” and “Body” tabs were added as I wanted to track more fitness information. The “Train” tab tracks bench, squat, weighted pullup, mile time, and 5K time. The “Body” tab tracks daily calories and body weight.</p>
+        <p class="lead">I fix bugs as I find them, and add features as I think of them. I’ve only tested on an iPhone 17 Pro, so some things may fit wonky on different sized screens. If anyone ends up using this and wants me to fix a bug they find or fix the sizing for their screen, let me know and I’ll work on it. Also feel free to download the code and do whatever you want with it, it’s probably unreadable because Claude wrote it lol.</p>
       </div>
     </section>
 
     <section class="climbing-data">
       <h2>My climbing data</h2>
-      <p class="source" id="climbing-source">These graphs will use data from my personal Climbtracker log.</p>
+      <p class="source" id="climbing-source"></p>
       <div id="climbing-stats">
         <p class="empty">Waiting for personal data</p>
       </div>

@@ -19,10 +19,10 @@
   const sum = counts => Object.values(counts).reduce((a, b) => a + b, 0);
   const sends = n => `${n} ${n === 1 ? 'send' : 'sends'}`;
 
-  // One hue, dark to light: the harder the grade, the brighter the color.
+  // Violet, pink, orange, yellow: the harder the grade, the brighter the color.
   function gradeColor(i, n) {
     const t = n > 1 ? i / (n - 1) : 1;
-    return `oklch(${0.45 + 0.47 * t} ${0.11 - 0.05 * t} ${42 + 18 * t})`;
+    return `oklch(${0.56 + 0.32 * t} ${0.23 - 0.05 * t} ${(290 + 165 * t) % 360})`;
   }
   const swatch = color => { const s = el('i', 'swatch'); s.style.background = color; return s; };
 
@@ -43,18 +43,23 @@
 
   function gradeChart({ grades }) {
     const max = Math.max(...grades.map(([, n]) => n));
-    return chart('Grade distribution', grades.map(([grade, n]) => column(n, max, grade, el('div', 'bar'))),
+    return chart('Grade distribution', grades.map(([grade, n], i) => {
+      const bar = el('div', 'bar');
+      bar.style.background = gradeColor(i, grades.length);
+      return column(n, max, grade, bar);
+    }),
       table(['Grade', 'Sends'], grades));
   }
 
-  function monthChart({ months, bands }) {
-    const color = band => gradeColor(bands.indexOf(band), bands.length);
+  function monthChart({ months, grades }) {
+    const gradeNames = grades.map(([grade]) => grade);
+    const color = grade => gradeColor(gradeNames.indexOf(grade), gradeNames.length);
     const max = Math.max(1, ...months.map(m => sum(m.counts)));
     const tip = el('div', 'tip');
     tip.hidden = true;
 
     const columns = months.map(({ month, counts }, i) => {
-      const total = sum(counts), used = bands.filter(b => counts[b]);
+      const total = sum(counts), used = gradeNames.filter(b => counts[b]);
       const bar = el('div', 'bar stacked', ...used.map(b => {
         const segment = el('span');
         segment.style.flexGrow = counts[b];
@@ -89,10 +94,10 @@
       return col;
     });
 
-    const legend = el('div', 'legend', ...bands.map(b => el('span', '', swatch(color(b)), b)));
+    const legend = el('div', 'legend', ...gradeNames.map(b => el('span', '', swatch(color(b)), b)));
     return chart('Sends by month', columns, legend, tip,
-      table(['Month', ...bands, 'Total'], months.map(m =>
-        [format(m.month, { month: 'short', year: 'numeric' }), ...bands.map(b => m.counts[b] || 0), sum(m.counts)])));
+      table(['Month', ...gradeNames, 'Total'], months.map(m =>
+        [format(m.month, { month: 'short', year: 'numeric' }), ...gradeNames.map(b => m.counts[b] || 0), sum(m.counts)])));
   }
 
   function render() {
@@ -105,7 +110,7 @@
   }
 
   document.querySelector('#climbing-source').textContent =
-    `From my personal Climbtracker log. Updated ${format(CLIMBING_STATS.updated, { month: 'long', day: 'numeric', year: 'numeric' })}.`;
+    `Updated ${format(CLIMBING_STATS.updated, { month: 'long', day: 'numeric', year: 'numeric' })}.`;
 
   if (kinds.length > 1) {
     const buttons = kinds.map(k => {
